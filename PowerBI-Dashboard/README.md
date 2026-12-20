@@ -11,6 +11,11 @@ Everything is organized to walk cleanly from raw Excel data → star-schema data
 ```text
 PowerBI-Dashboard/
 ├── README.md                          # Overview & quick-start checklist
+├── dashboard/                         # Finished interactive web dashboard (open offline!)
+│   ├── index.html                     # Multi-page Executive Sales Dashboard UI
+│   ├── styles.css                     # Modern Executive theme styling
+│   ├── app.js                         # Charts, cross-filtering, bookmarks, live DAX engine
+│   └── data.js                        # Embedded dataset generated from data/csv/*.csv
 ├── data/
 │   ├── sample_sales_data.xlsx         # Multi-sheet Excel workbook (4 formatted tables)
 │   └── csv/
@@ -29,7 +34,18 @@ PowerBI-Dashboard/
 
 ---
 
-## Quick Start (10 Minutes)
+## Open the Finished Interactive Dashboard
+
+Double-click [`dashboard/index.html`](./dashboard/index.html) in any browser — no server, install, or internet connection required.
+
+It includes:
+- **Overview Page:** 5 Executive KPI cards (with YoY badges), interactive Monthly Sales & Profit trend chart, clickable Category Donut cross-filter, **Top 5 Customers** & **Top 5 Products** ranked bar charts, **Bookmark Toggle Buttons** (`Side-by-Side` / `Top 5 Customers` / `Top 5 Products`), sidebar Bookmarks (`Default View`, `2025 Performance`, `Top 5 Customers Focus`, `Enterprise Segment`), **5 Slicers**, **Reset Filters**, and **Export Filtered CSV**
+- **Details & DAX Page:** 18 live-evaluating DAX measure cards (`SUM`, `CALCULATE`, `DISTINCT`, `COUNTROWS`/`COUNTX`, `RANKX`, `TOPN`, `SAMEPERIODLASTYEAR`) plus searchable, sortable Customer, Product, and Order tables with inline sales data bars
+- **Model & Guide Page:** Visual star-schema diagram and Power BI Desktop `.pbix` build checklist
+
+---
+
+## Build the Native `.pbix` in Power BI Desktop (10 Minutes)
 
 1. Open **Power BI Desktop**.
 2. Click **Get Data → Excel workbook** and select `data/sample_sales_data.xlsx`.

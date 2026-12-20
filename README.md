@@ -2,4 +2,4 @@
 
 ## Projects
 
-- [PowerBI-Dashboard](./PowerBI-Dashboard/README.md) — Interactive Power BI Sales Dashboard starter kit (sample Excel/CSV dataset, DAX measures reference, step-by-step guide, and custom report theme).
+- [PowerBI-Dashboard](./PowerBI-Dashboard/README.md) — Finished interactive Sales Analytics web dashboard ([open `dashboard/index.html`](./PowerBI-Dashboard/dashboard/index.html)) plus the Power BI Desktop starter kit (Excel/CSV dataset, DAX measures reference, step-by-step guide, and custom report theme).

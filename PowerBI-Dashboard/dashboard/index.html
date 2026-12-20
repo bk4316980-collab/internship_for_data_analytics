@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Performance Dashboard — Modern Executive</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Panel (Power BI App Style) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <rect x="7" y="12" width="3" height="6" rx="1"></rect>
+            <rect x="12" y="8" width="3" height="10" rx="1"></rect>
+            <rect x="17" y="5" width="3" height="13" rx="1"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Sales Analytics</div>
+          <div class="brand-subtitle">Modern Executive Suite</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Report Pages</div>
+      <nav class="nav-list" aria-label="Report pages">
+        <button class="nav-btn active" data-page="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Overview
+        </button>
+        <button class="nav-btn" data-page="details" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"></path>
+            <path d="M3 12h18"></path>
+            <path d="M3 18h18"></path>
+          </svg>
+          Details &amp; DAX
+        </button>
+        <button class="nav-btn" data-page="guide" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Model &amp; Guide
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Bookmarks</div>
+      <div class="nav-list" aria-label="Bookmarks">
+        <button class="bookmark-btn active" data-bookmark="default" type="button">
+          <span class="bookmark-dot"></span>Default View
+        </button>
+        <button class="bookmark-btn" data-bookmark="y2025" type="button">
+          <span class="bookmark-dot" style="background:#38BDF8"></span>2025 Performance
+        </button>
+        <button class="bookmark-btn" data-bookmark="top5" type="button">
+          <span class="bookmark-dot" style="background:#2DD4BF"></span>Top 5 Customers Focus
+        </button>
+        <button class="bookmark-btn" data-bookmark="enterprise" type="button">
+          <span class="bookmark-dot" style="background:#E07A5F"></span>Enterprise Segment
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>Dataset:</strong> sample_sales_data.xlsx<br />
+        500 orders · 25 customers · 15 products<br />
+        Period: Jan 2024 – Dec 2025
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- Header & Slicer Strip -->
+      <header class="topbar">
+        <div class="topbar-head">
+          <div>
+            <h1 class="report-title" id="reportTitle">Sales Performance — All Years (2024–2025) | All Regions</h1>
+            <p class="report-subtitle" id="reportSubtitle">Interactive analytics mirroring the Power BI Modern Executive theme &amp; DAX measures</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn" id="exportCsvBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export Filtered CSV
+            </button>
+            <button class="btn btn-primary" id="resetFiltersBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="slicer-row">
+          <div class="slicer">
+            <label for="slicerYear">Year</label>
+            <select id="slicerYear">
+              <option value="all">All Years</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+          <div class="slicer">
+            <label for="slicerRegion">Region</label>
+            <select id="slicerRegion">
+              <option value="all">All Regions</option>
+            </select>
+          </div>
+          <div class="slicer">
+            <label for="slicerCategory">Category</label>
+            <select id="slicerCategory">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <div class="slicer">
+            <label for="slicerChannel">Channel</label>
+            <select id="slicerChannel">
+              <option value="all">All Channels</option>
+            </select>
+          </div>
+          <div class="slicer">
+            <label for="slicerSegment">Segment</label>
+            <select id="slicerSegment">
+              <option value="all">All Segments</option>
+            </select>
+          </div>
+          <div class="active-chips" id="activeChips"></div>
+        </div>
+      </header>
+
+      <!-- PAGE 1: OVERVIEW -->
+      <section class="page-view active" id="page-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="mid-grid">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Monthly Sales &amp; Profit Trend</h2>
+                <p class="card-subtitle">Hover points for exact values; click legend pills to toggle series</p>
+              </div>
+              <div class="legend-inline">
+                <button class="legend-toggle" id="toggleSalesSeries" type="button">
+                  <span class="swatch" style="background:#1B365D"></span>Total Sales
+                </button>
+                <button class="legend-toggle" id="toggleProfitSeries" type="button">
+                  <span class="swatch" style="background:#0E7C7B"></span>Total Profit
+                </button>
+              </div>
+            </div>
+            <div class="chart-box" id="trendChart"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Sales by Category</h2>
+                <p class="card-subtitle">Click a slice or row to cross-filter the report</p>
+              </div>
+            </div>
+            <div class="donut-wrap" id="categoryDonut"></div>
+          </article>
+        </div>
+
+        <div class="section-bar">
+          <div>
+            <h2 class="card-title" style="font-size:15.5px">Top 5 Rankings (RANKX &amp; TOPN)</h2>
+            <p class="card-subtitle" id="top5Caption">Click any customer or product bar to cross-filter all visuals</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Top 5 Bookmark Toggle">
+            <button class="seg-btn active" data-top5view="both" type="button">Side-by-Side</button>
+            <button class="seg-btn" data-top5view="customers" type="button">Top 5 Customers</button>
+            <button class="seg-btn" data-top5view="products" type="button">Top 5 Products</button>
+          </div>
+        </div>
+
+        <div class="bottom-grid" id="top5Grid">
+          <article class="card" id="cardTop5Customers">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Top 5 Customers by Sales</h2>
+                <p class="card-subtitle" id="top5CustSub">Ranked dynamically under active slicers</p>
+              </div>
+              <span class="badge badge-navy tabular" id="top5CustShare">0.0% share</span>
+            </div>
+            <div class="rank-list" id="top5CustomersList"></div>
+          </article>
+
+          <article class="card" id="cardTop5Products">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Top 5 Products by Sales</h2>
+                <p class="card-subtitle" id="top5ProdSub">Ranked dynamically under active slicers</p>
+              </div>
+              <span class="badge badge-good tabular" id="top5ProdShare">0.0% share</span>
+            </div>
+            <div class="rank-list" id="top5ProductsList"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 2: DETAILS & DAX -->
+      <section class="page-view" id="page-details">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Live DAX Measure Explorer</h2>
+              <p class="card-subtitle">Every card evaluates the matching Power BI formula live against your current slicers</p>
+            </div>
+            <span class="badge badge-navy">_Measures Table · 18 Measures</span>
+          </div>
+          <div class="dax-grid" id="daxGrid"></div>
+        </article>
+
+        <article class="card">
+          <div class="table-toolbar">
+            <div class="segmented" role="group" aria-label="Detail Table Tabs">
+              <button class="seg-btn active" data-tab="customers" type="button">Customers (Ranked)</button>
+              <button class="seg-btn" data-tab="products" type="button">Products (Ranked)</button>
+              <button class="seg-btn" data-tab="orders" type="button">Orders Detail</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <input class="search-input" id="tableSearch" type="search" placeholder="Search name, ID, category, region..." />
+              <span class="card-subtitle tabular" id="tableCount">0 rows</span>
+            </div>
+          </div>
+          <div class="table-wrap" id="detailTableWrap"></div>
+        </article>
+      </section>
+
+      <!-- PAGE 3: MODEL & GUIDE -->
+      <section class="page-view" id="page-guide">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Star-Schema Data Model</h2>
+              <p class="card-subtitle">Three One-to-Many (1 → *) single-direction relationships powering Power BI &amp; this dashboard</p>
+            </div>
+            <span class="badge badge-good">Best-Practice Schema</span>
+          </div>
+          <svg class="schema-svg" viewBox="0 0 920 310" role="img" aria-label="Star schema diagram">
+            <defs>
+              <marker id="arrowMany" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3D5A80"></path>
+              </marker>
+            </defs>
+            <!-- Connectors -->
+            <path d="M 235 78 L 355 140" stroke="#3D5A80" stroke-width="2.2" fill="none" marker-end="url(#arrowMany)" />
+            <rect x="275" y="76" width="40" height="18" rx="9" fill="#E8EFF8" stroke="#C8D9EE" />
+            <text x="295" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B365D">1 → *</text>
+
+            <path d="M 235 232 L 355 175" stroke="#3D5A80" stroke-width="2.2" fill="none" marker-end="url(#arrowMany)" />
+            <rect x="275" y="216" width="40" height="18" rx="9" fill="#E8EFF8" stroke="#C8D9EE" />
+            <text x="295" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B365D">1 → *</text>
+
+            <path d="M 685 155 L 575 155" stroke="#3D5A80" stroke-width="2.2" fill="none" marker-end="url(#arrowMany)" />
+            <rect x="610" y="130" width="40" height="18" rx="9" fill="#E8EFF8" stroke="#C8D9EE" />
+            <text x="630" y="143" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B365D">* ← 1</text>
+
+            <!-- CustomersTable -->
+            <g transform="translate(20, 22)">
+              <rect width="215" height="114" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect width="215" height="30" rx="8" fill="#0E7C7B" />
+              <rect y="20" width="215" height="10" fill="#0E7C7B" />
+              <text x="12" y="20" font-size="12.5" font-weight="700" fill="#FFFFFF">CustomersTable (Dim)</text>
+              <text x="12" y="50" font-size="11.5" font-weight="700" fill="#1F2937">🔑 CustomerID</text>
+              <text x="12" y="68" font-size="11.5" fill="#475569">CustomerName · Segment</text>
+              <text x="12" y="86" font-size="11.5" fill="#475569">Region · Country · City</text>
+              <text x="12" y="103" font-size="10.5" fill="#0E7C7B">25 rows</text>
+            </g>
+
+            <!-- ProductsTable -->
+            <g transform="translate(20, 174)">
+              <rect width="215" height="114" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect width="215" height="30" rx="8" fill="#0E7C7B" />
+              <rect y="20" width="215" height="10" fill="#0E7C7B" />
+              <text x="12" y="20" font-size="12.5" font-weight="700" fill="#FFFFFF">ProductsTable (Dim)</text>
+              <text x="12" y="50" font-size="11.5" font-weight="700" fill="#1F2937">🔑 ProductID</text>
+              <text x="12" y="68" font-size="11.5" fill="#475569">ProductName · Category</text>
+              <text x="12" y="86" font-size="11.5" fill="#475569">SubCategory · UnitPrice / Cost</text>
+              <text x="12" y="103" font-size="10.5" fill="#0E7C7B">15 rows</text>
+            </g>
+
+            <!-- SalesTable -->
+            <g transform="translate(355, 62)">
+              <rect width="220" height="186" rx="8" fill="#FFFFFF" stroke="#1B365D" stroke-width="2" />
+              <rect width="220" height="32" rx="8" fill="#1B365D" />
+              <rect y="22" width="220" height="10" fill="#1B365D" />
+              <text x="12" y="21" font-size="13" font-weight="700" fill="#FFFFFF">SalesTable (Fact)</text>
+              <text x="12" y="53" font-size="11.5" font-weight="700" fill="#1F2937">OrderID</text>
+              <text x="12" y="72" font-size="11.5" fill="#334155">FK: OrderDate → Calendar</text>
+              <text x="12" y="90" font-size="11.5" fill="#334155">FK: CustomerID → Customers</text>
+              <text x="12" y="108" font-size="11.5" fill="#334155">FK: ProductID → Products</text>
+              <text x="12" y="128" font-size="11.5" fill="#475569">Channel · Quantity · DiscountPct</text>
+              <text x="12" y="146" font-size="11.5" fill="#475569">SalesAmount · TotalCost · Profit</text>
+              <text x="12" y="170" font-size="10.5" font-weight="600" fill="#1B365D">500 rows (Jan 2024 – Dec 2025)</text>
+            </g>
+
+            <!-- CalendarTable -->
+            <g transform="translate(685, 86)">
+              <rect width="215" height="138" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect width="215" height="30" rx="8" fill="#3D5A80" />
+              <rect y="20" width="215" height="10" fill="#3D5A80" />
+              <text x="12" y="20" font-size="12.5" font-weight="700" fill="#FFFFFF">CalendarTable (Date)</text>
+              <text x="12" y="50" font-size="11.5" font-weight="700" fill="#1F2937">🔑 Date (Marked Date Table)</text>
+              <text x="12" y="69" font-size="11.5" fill="#475569">Year · Quarter · MonthNum</text>
+              <text x="12" y="88" font-size="11.5" fill="#475569">MonthName · MonthShort</text>
+              <text x="12" y="107" font-size="11.5" fill="#475569">YearMonth · IsWeekend</text>
+              <text x="12" y="126" font-size="10.5" fill="#3D5A80">731 rows</text>
+            </g>
+
+            <!-- _Measures badge -->
+            <g transform="translate(685, 240)">
+              <rect width="215" height="50" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4" />
+              <text x="12" y="21" font-size="12" font-weight="700" fill="#92400E">📐 _Measures Table</text>
+              <text x="12" y="38" font-size="10.5" fill="#78350F">18 live DAX measures (no relationships)</text>
+            </g>
+          </svg>
+        </article>
+
+        <div class="guide-grid">
+          <article class="card">
+            <h2 class="card-title">Build the Native .pbix in Power BI Desktop</h2>
+            <ol class="checklist">
+              <li>Open Power BI Desktop → <strong>Get Data → Excel workbook</strong> → select <code>data/sample_sales_data.xlsx</code>.</li>
+              <li>Select the 4 blue Table icons: <code>SalesTable</code>, <code>CustomersTable</code>, <code>ProductsTable</code>, <code>CalendarTable</code>.</li>
+              <li>In Power Query, remove duplicate <code>Region</code> from <code>SalesTable</code> and verify column data types.</li>
+              <li>Mark <code>CalendarTable[Date]</code> as Date Table and sort <code>MonthName</code>/<code>MonthShort</code> by <code>MonthNum</code>.</li>
+              <li>Apply <code>themes/modern_executive_theme.json</code> via <strong>View → Themes → Browse for themes</strong>.</li>
+              <li>Paste formulas from <code>dax/measures_copy_paste.dax</code> into a dedicated <code>_Measures</code> table.</li>
+              <li>Use <strong>Bookmarks</strong> (uncheck <em>Data</em> for view toggles; keep <em>Data</em> checked for <em>Reset Filters</em>) + <strong>Buttons</strong>.</li>
+            </ol>
+            <div class="callout callout-warn">
+              <strong>Important DAX note:</strong> Power BI DAX does not have a built-in <code>ROWCOUNTX()</code> function. Use <code>COUNTROWS(table)</code> or <code>COUNTX(table, expression)</code> as shown in the Live DAX Explorer.
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title">Power BI Desktop August 2020 Highlights</h2>
+            <ul class="checklist">
+              <li><strong>Perspectives for Personalize visuals (Preview):</strong> Offer curated field subsets so report readers stay focused.</li>
+              <li><strong>Rectangular lasso select (Preview):</strong> Drag a box to multi-select points on line, area, and scatter charts.</li>
+              <li><strong>Dynamic formatting support:</strong> Expanded dynamic formatting to additional visual types.</li>
+              <li><strong>DirectQuery support for Q&amp;A (Preview):</strong> Natural-language Q&amp;A on live DirectQuery models.</li>
+              <li><strong>Text/CSV By Example (Preview):</strong> Smart parsing of text/CSV files from sample values.</li>
+              <li><strong>New connectors:</strong> Cherwell, Automation Anywhere, and Acterys, plus new AppSource visuals (xViz, TME AG, ZoomCharts).</li>
+            </ul>
+            <div class="callout">
+              Full walkthrough: <code>docs/step_by_step_guide.md</code> · Formulas: <code>dax/dax_measures.md</code> · Data: <code>data/sample_sales_data.xlsx</code>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
