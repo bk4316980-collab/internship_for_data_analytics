@@ -1,0 +1,16 @@
+ProductID,ProductName,Category,SubCategory,UnitPrice,UnitCost
+P001,ProBook Ultra 15,Technology,Laptops,1299.00,845.00
+P002,CloudDock USB-C Hub,Technology,Accessories,149.00,62.00
+P003,VisionWide 34 Monitor,Technology,Monitors,649.00,395.00
+P004,ErgoMesh Task Chair,Furniture,Chairs,429.00,230.00
+P005,AeroRise Standing Desk,Furniture,Desks,799.00,460.00
+P006,ModuFile Storage Cabinet,Furniture,Storage,289.00,165.00
+P007,LaserFlow Color Printer,Technology,Printers,519.00,325.00
+P008,SonicMute Headset,Technology,Accessories,199.00,88.00
+P009,Boardroom LED Panel 65,Technology,Displays,1599.00,1020.00
+P010,AcousticDesk Divider,Furniture,Panels,179.00,92.00
+P011,InkShield Paper Case,Office Supplies,Paper,58.00,29.00
+P012,SmartBind Presentation Kit,Office Supplies,Binders,42.00,18.00
+P013,PrecisionLabel Maker,Office Supplies,Labels,115.00,56.00
+P014,PowerGrid Surge Station,Office Supplies,Power,89.00,41.00
+P015,Analytics Pro Annual License,Software,BI & Analytics,480.00,95.00

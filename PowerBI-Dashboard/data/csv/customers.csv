@@ -1,0 +1,26 @@
+CustomerID,CustomerName,Segment,Region,Country,City
+C001,Northwind Traders,Enterprise,North,USA,Seattle
+C002,BluePeak Retail,Enterprise,West,USA,San Francisco
+C003,Apex Global Logistics,Enterprise,East,USA,New York
+C004,Solstice Health Systems,Enterprise,South,USA,Austin
+C005,Meridian Manufacturing,Mid-Market,North,USA,Chicago
+C006,Evergreen Office Supply,Mid-Market,West,USA,Portland
+C007,Harborview Hospitality,Mid-Market,East,USA,Boston
+C008,Sunbelt Builders,Mid-Market,South,USA,Dallas
+C009,Cascade Outdoor Gear,SMB,West,USA,Denver
+C010,Great Lakes Electronics,Enterprise,North,USA,Minneapolis
+C011,Atlantic Coastal Imports,Mid-Market,East,USA,Miami
+C012,Redwood Tech Partners,Enterprise,West,USA,San Jose
+C013,Keystone Foods Co.,Mid-Market,East,USA,Philadelphia
+C014,Prairie Wind Energy,SMB,North,USA,Omaha
+C015,Magnolia Home Goods,SMB,South,USA,Atlanta
+C016,Summit Financial Group,Enterprise,East,USA,Charlotte
+C017,Silverline Automotive,Mid-Market,North,USA,Detroit
+C018,Pacific Wave Media,SMB,West,USA,Los Angeles
+C019,Lone Star Hardware,SMB,South,USA,Houston
+C020,Ironbridge Consulting,Mid-Market,East,USA,Washington DC
+C021,Cedar Valley Clinics,SMB,North,USA,Madison
+C022,Desert Mirage Resorts,Mid-Market,West,USA,Phoenix
+C023,Bayou Marine Supplies,SMB,South,USA,New Orleans
+C024,Clearwater Labs,Mid-Market,West,USA,San Diego
+C025,Oakridge Education,SMB,South,USA,Nashville

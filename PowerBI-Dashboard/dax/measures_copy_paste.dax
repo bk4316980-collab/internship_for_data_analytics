@@ -1,0 +1,167 @@
+// ============================================================================
+// Power BI Sales Dashboard — Copy-Paste DAX Measures
+// Create each measure individually inside your `_Measures` table
+// (Power BI Desktop: Modeling / Home -> New measure).
+// Tables: SalesTable, CustomersTable, ProductsTable, CalendarTable
+// ============================================================================
+
+// --- 1. Core SUM() Aggregations ---
+Total Sales = SUM(SalesTable[SalesAmount])
+
+Total Cost = SUM(SalesTable[TotalCost])
+
+Total Profit = SUM(SalesTable[Profit])
+
+Total Quantity = SUM(SalesTable[Quantity])
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+
+// --- 2. DISTINCT() & DISTINCTCOUNT() ---
+Distinct Customers (DISTINCT) =
+COUNTROWS(DISTINCT(SalesTable[CustomerID]))
+
+Distinct Customers =
+DISTINCTCOUNT(SalesTable[CustomerID])
+
+Distinct Products =
+COUNTROWS(DISTINCT(SalesTable[ProductID]))
+
+Distinct Orders =
+DISTINCTCOUNT(SalesTable[OrderID])
+
+Avg Sales per Order =
+DIVIDE([Total Sales], [Distinct Orders], 0)
+
+
+// --- 3. Row Counting (DAX equivalents for ROWCOUNTX) ---
+// Note: DAX does NOT have a ROWCOUNTX() function. Use COUNTROWS() or COUNTX().
+Total Line Items =
+COUNTROWS(SalesTable)
+
+High Value Orders ($5K+) =
+CALCULATE(
+    COUNTROWS(SalesTable),
+    SalesTable[SalesAmount] >= 5000
+)
+
+High Profit Lines (COUNTX) =
+COUNTX(
+    SalesTable,
+    IF(SalesTable[Profit] >= 1000, SalesTable[OrderID])
+)
+
+
+// --- 4. CALCULATE() & Time Intelligence ---
+Enterprise Sales =
+CALCULATE(
+    [Total Sales],
+    CustomersTable[Segment] = "Enterprise"
+)
+
+Online Store Sales =
+CALCULATE(
+    [Total Sales],
+    SalesTable[Channel] = "Online Store"
+)
+
+All Regions Sales =
+CALCULATE(
+    [Total Sales],
+    ALL(CustomersTable[Region])
+)
+
+% of All Regions Sales =
+DIVIDE([Total Sales], [All Regions Sales], 0)
+
+Sales Prior Year =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR(CalendarTable[Date])
+)
+
+Sales YoY % =
+DIVIDE([Total Sales] - [Sales Prior Year], [Sales Prior Year])
+
+Sales YTD =
+TOTALYTD([Total Sales], CalendarTable[Date])
+
+
+// --- 5. RANKX() & Top 5 Customers / Products ---
+Customer Rank =
+IF(
+    HASONEVALUE(CustomersTable[CustomerName]),
+    RANKX(
+        ALLSELECTED(CustomersTable[CustomerName]),
+        [Total Sales],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+Product Rank =
+IF(
+    HASONEVALUE(ProductsTable[ProductName]),
+    RANKX(
+        ALLSELECTED(ProductsTable[ProductName]),
+        [Total Sales],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+Top 5 Customers Sales =
+CALCULATE(
+    [Total Sales],
+    KEEPFILTERS(
+        TOPN(
+            5,
+            ALLSELECTED(CustomersTable[CustomerName]),
+            [Total Sales],
+            DESC
+        )
+    )
+)
+
+Top 5 Products Sales =
+CALCULATE(
+    [Total Sales],
+    KEEPFILTERS(
+        TOPN(
+            5,
+            ALLSELECTED(ProductsTable[ProductName]),
+            [Total Sales],
+            DESC
+        )
+    )
+)
+
+Is Top 5 Customer =
+IF([Customer Rank] <= 5 && NOT ISBLANK([Customer Rank]), 1, 0)
+
+Is Top 5 Product =
+IF([Product Rank] <= 5 && NOT ISBLANK([Product Rank]), 1, 0)
+
+Top 5 Share of Total % =
+DIVIDE([Top 5 Customers Sales], [Total Sales], 0)
+
+
+// --- 6. Dynamic Title ---
+Report Title =
+VAR SelectedYear =
+    IF(
+        HASONEVALUE(CalendarTable[Year]),
+        FORMAT(SELECTEDVALUE(CalendarTable[Year]), "0"),
+        "All Years (2024–2025)"
+    )
+VAR SelectedRegion =
+    IF(
+        HASONEVALUE(CustomersTable[Region]),
+        SELECTEDVALUE(CustomersTable[Region]),
+        "All Regions"
+    )
+RETURN
+    "Sales Performance — " & SelectedYear & " | " & SelectedRegion
